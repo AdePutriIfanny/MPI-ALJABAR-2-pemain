@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juragan Muda: Misi Aljabar (Paket B)</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --p1-color: #2563eb;
+    --p2-color: #d97706;
+    --secondary: #0284c7;
+    --accent: #f59e0b;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #cbd5e1;
+    --radius: 16px;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    line-height: 1.5;
+  }
+
+  /* Container Utama - Lebar optimal untuk HP maupun PID layar besar */
+  .app-container {
+    width: 100%;
+    max-width: 1200px;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 88vh;
+    position: relative;
+  }
+
+  /* Header & Navigasi Atas */
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand h1 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .brand span {
+    font-size: 0.78rem;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 2px 10px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .score-badge {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--p1-color);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .score-badge.p2 {
+    color: #b45309;
+  }
+
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.32);
+  }
+
+  /* Progress Bar */
+  .progress-container {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* Area Konten */
+  main {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen {
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+    animation: fadeIn 0.25s ease;
+    flex: 1;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Tipografi & Elemen UI */
+  h2 {
+    font-size: 1.45rem;
+    color: var(--primary-dark);
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 1.02rem;
+  }
+
+  .math-chip {
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    font-weight: 800;
+    background: #f0fdfa;
+    color: var(--primary-dark);
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid #99f6e4;
+    display: inline-block;
+  }
+
+  .btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 6px -1px rgba(15, 118, 110, 0.28);
+    min-height: 52px;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+    box-shadow: none;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: #cbd5e1;
+  }
+
+  .btn-success {
+    background: var(--success);
+    box-shadow: 0 4px 6px -1px rgba(22, 163, 74, 0.28);
+  }
+
+  .btn-success:hover:not(:disabled) {
+    background: #15803d;
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.28);
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #1e293b;
+    box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.28);
+  }
+
+  /* Pemilih Mode Bermain (1 Pemain vs 2 Pemain PID) */
+  .mode-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .mode-card {
+    border: 3px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .mode-card.selected {
+    border-color: var(--primary);
+    background: #f0fdfa;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+  }
+
+  .mode-icon {
+    font-size: 2rem;
+    background: #ccfbf1;
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Form Input */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  label {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  input[type="text"] {
+    padding: 13px 15px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 1rem;
+    width: 100%;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* Kartu & Box Informasi */
+  .info-box {
+    background: #f8fafc;
+    border-left: 5px solid var(--primary);
+    padding: 14px 18px;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .info-box ul {
+    margin-left: 20px;
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  /* Hero Section Pembuka */
+  .hero-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .hero-svg {
+    width: 220px;
+    height: 135px;
+  }
+
+  /* Grid Menu Misi */
+  .mission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 16px;
+  }
+
+  .mission-card {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: all 0.2s;
+    background: white;
+  }
+
+  .mission-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .mission-card.completed {
+    border-color: var(--success);
+    background: #f0fdf4;
+  }
+
+  .badge-status {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .badge-pending {
+    background: #e2e8f0;
+    color: #475569;
+  }
+
+  .badge-done {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .badge-practice {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  /* =========================================================
+     ARENA BERMAIN: SUPPORT 1 PEMAIN & 2 PEMAIN PID BERSAMAAN
+     ========================================================= */
+  .question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .q-counter {
+    font-weight: 800;
+    color: var(--primary);
+    background: #f0fdfa;
+    padding: 6px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  /* Timer per Soal & Indikator Lomba Cepat 2 Pemain */
+  .q-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .timer-badge {
+    font-weight: 800;
+    background: #fef3c7;
+    color: #92400e;
+    border: 2px solid #f59e0b;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+    transition: all 0.2s;
+  }
+
+  .timer-badge.warning {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #dc2626;
+    animation: pulseTimer 0.7s infinite alternate;
+  }
+
+  @keyframes pulseTimer {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+  }
+
+  .race-banner {
+    background: linear-gradient(90deg, #eff6ff, #fffbeb);
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .q-prompt {
+    font-size: 1.12rem;
+    font-weight: 700;
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .formula-box {
+    display: block;
+    margin-top: 10px;
+    font-size: 1.25rem;
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    color: var(--primary-dark);
+    background: #f0fdfa;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border-left: 5px solid var(--primary);
+    text-align: center;
+  }
+
+  /* Split Screen Grid untuk 2 Pemain PID */
+  .arena-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .arena-grid.two-players {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 768px) {
+    .arena-grid.two-players {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .player-panel {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #ffffff;
+  }
+
+  .player-panel.p1-panel {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+
+  .player-panel.p2-panel {
+    border-color: #fcd34d;
+    background: #fffdf5;
+  }
+
+  .player-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  .p1-panel .player-panel-header {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  .p2-panel .player-panel-header {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .player-status-pill {
+    font-size: 0.82rem;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: white;
+  }
+
+  /* Tipe 1: Opsi Pilihan Ganda */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    text-align: left;
+    background: white;
+    border: 2px solid var(--border);
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    min-height: 54px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f0fdfa;
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: #dcfce7;
+    color: #14532d;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+
+  .option-letter {
+    background: #e2e8f0;
+    color: var(--text);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* Tipe 2: Menjodohkan Unsur / Operasi Aljabar */
+  .match-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .match-col-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .match-item {
+    padding: 12px 10px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .match-item.active {
+    border-color: var(--accent);
+    background: #fef3c7;
+    transform: scale(1.02);
+  }
+
+  .match-item.matched {
+    border-color: var(--success);
+    background: #dcfce7;
+    color: #166534;
+    cursor: default;
+  }
+
+  /* Tipe 3: Klasifikasi Suku Sejenis / Tidak Sejenis */
+  .classify-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .classify-row {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .classify-term {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+  }
+
+  .classify-btns {
+    display: flex;
+    gap: 8px;
+  }
+
+  .cat-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    min-height: 42px;
+  }
+
+  .cat-btn.selected {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary-dark);
+  }
+
+  .cat-btn:disabled {
+    cursor: default;
+  }
+
+  /* Umpan Balik (Feedback) */
+  .feedback-box {
+    padding: 14px 18px;
+    border-radius: 12px;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .feedback-box.show {
+    display: flex;
+  }
+
+  .feedback-box.is-correct {
+    background: #dcfce7;
+    border: 2px solid var(--success);
+    color: #14532d;
+  }
+
+  .feedback-box.is-wrong {
+    background: #fee2e2;
+    border: 2px solid var(--danger);
+    color: #7f1d1d;
+  }
+
+  .feedback-box.is-info {
+    background: #eff6ff;
+    border: 2px solid var(--p1-color);
+    color: #1e3a8a;
+  }
+
+  .feedback-title {
+    font-weight: 800;
+    font-size: 1.08rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Halaman Hasil & Piagam */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cert-grid.two-players {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 768px) {
+    .cert-grid.two-players {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .certificate {
+    border: 8px double var(--primary);
+    padding: 24px;
+    border-radius: 16px;
+    background: linear-gradient(to bottom right, #ffffff, #f0fdfa);
+    text-align: center;
+    position: relative;
+  }
+
+  .certificate.p2-cert {
+    border-color: var(--p2-color);
+    background: linear-gradient(to bottom right, #ffffff, #fffbeb);
+  }
+
+  .cert-title {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .p2-cert .cert-title {
+    color: #b45309;
+  }
+
+  .cert-name {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--secondary);
+    border-bottom: 2px solid var(--border);
+    display: inline-block;
+    padding: 4px 20px;
+    margin: 10px 0;
+  }
+
+  .cert-score {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 1px 1px 0px #92400e;
+    margin: 10px 0;
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  /* Modal Dialog Konfirmasi Reset */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal-card {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1e293b;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 99px;
+    font-weight: 600;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    z-index: 200;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Canvas Konfeti */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+  }
+
+  /* Print Styles untuk Piagam PDF */
+  @media print {
+    body {
+      background: white;
+      padding: 0;
+    }
+    .app-container {
+      box-shadow: none;
+      max-width: 100%;
+    }
+    header, .progress-container, .no-print {
+      display: none !important;
+    }
+    .certificate {
+      border: 6px double #1e293b;
+      page-break-inside: avoid;
+      margin-bottom: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="app-container">
+  <!-- Header Aplikasi -->
+  <header>
+    <div class="brand">
+      <!-- Ikon Kubus Aljabar & Simbol x, y SVG Inline -->
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <div>
+        <h1>Juragan Muda: Misi Aljabar</h1>
+        <span>Paket B • Matematika</span>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="score-badge" id="header-score-p1">Skor: 0 / 100</div>
+      <div class="score-badge p2" id="header-score-p2" style="display: none;">Pemain 2: 0 / 100</div>
+      <button class="icon-btn" id="btn-sound" title="Suara Efek">🔊 Suara</button>
+      <button class="icon-btn" id="btn-open-reset" title="Ulangi Sesi">🔄 Reset</button>
+    </div>
+  </header>
+
+  <!-- Indikator Progres -->
+  <div class="progress-container">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <!-- Konten Dinamis -->
+  <main>
+    <!-- LAYAR 1: PEMBUKA, PILIH MODE 1/2 PEMAIN & IDENTITAS -->
+    <section id="screen-intro" class="screen active">
+      <div class="hero-banner">
+        <!-- Ilustrasi SVG Kios Usaha & Paket Variabel x, y -->
+        <svg class="hero-svg" viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="220" height="120" rx="20" fill="#F0FDFA"/>
+          <!-- Paket Box Kiri (2x) -->
+          <rect x="34" y="48" width="54" height="54" rx="10" fill="#0F766E"/>
+          <text x="61" y="81" fill="white" font-size="20" font-weight="bold" text-anchor="middle">2x</text>
+          <text x="61" y="38" fill="#115E59" font-size="11" font-weight="bold" text-anchor="middle">Paket A</text>
+          <!-- Tanda Tambah -->
+          <circle cx="120" cy="75" r="16" fill="#F59E0B"/>
+          <text x="120" y="81" fill="white" font-size="20" font-weight="bold" text-anchor="middle">+</text>
+          <!-- Paket Box Kanan (3y + 5) -->
+          <rect x="152" y="48" width="54" height="54" rx="10" fill="#0284C7"/>
+          <text x="179" y="81" fill="white" font-size="18" font-weight="bold" text-anchor="middle">3y+5</text>
+          <text x="179" y="38" fill="#0369A1" font-size="11" font-weight="bold" text-anchor="middle">Paket B</text>
+        </svg>
+
+        <h2>Kelola Stok & Hitung Untung dengan Aljabar!</h2>
+        <p style="color: var(--text-muted); max-width: 720px;">
+          Bantu mengelola usaha kreatif warga belajar PKBM menggunakan konsep aljabar! Bisa dimainkan sendiri di HP atau <strong>2 orang bersamaan di Papan Interaktif Digital (PID)</strong>.
+        </p>
+      </div>
+
+      <!-- Pilihan Mode Pemain -->
+      <div>
+        <label style="display: block; margin-bottom: 8px;">👥 Pilih Mode Permainan:</label>
+        <div class="mode-selector">
+          <button type="button" class="mode-card selected" id="mode-1p">
+            <div class="mode-icon">📱</div>
+            <div>
+              <h3>1 Pemain (Mandiri)</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Cocok untuk latihan mandiri di HP, tablet, atau laptop.</p>
+            </div>
+          </button>
+          <button type="button" class="mode-card" id="mode-2p">
+            <div class="mode-icon">🖥️</div>
+            <div>
+              <h3>2 Pemain Bersamaan (Layar Belah PID)</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Dua warga belajar maju ke depan PID dan menjawab bersamaan di sisi kiri & kanan!</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Input Identitas Opsional -->
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="input-name-p1" id="label-name-p1">Nama Panggilan (Opsional)</label>
+          <input type="text" id="input-name-p1" placeholder="Contoh: Raka" maxlength="25">
+        </div>
+        <div class="form-group" id="group-name-p2" style="display: none;">
+          <label for="input-name-p2">Nama Pemain 2 - Kanan (Opsional)</label>
+          <input type="text" id="input-name-p2" placeholder="Contoh: Nisa" maxlength="25">
+        </div>
+        <div class="form-group">
+          <label for="input-pkbm">Asal PKBM / Sanggar (Opsional)</label>
+          <input type="text" id="input-pkbm" placeholder="Contoh: PKBM Cendekia" maxlength="40">
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>🎯 Tujuan Pembelajaran:</h3>
+        <ul>
+          <li>Menjelaskan konsep dasar bentuk aljabar serta mengidentifikasi <strong>variabel, koefisien, konstanta, dan suku</strong>.</li>
+          <li>Membedakan <strong>suku sejenis dan suku tidak sejenis</strong> dalam bentuk aljabar.</li>
+          <li>Melakukan operasi <strong>penjumlahan, pengurangan, perkalian, dan pembagian</strong> bentuk aljabar sederhana serta menerapkannya dalam masalah sehari-hari.</li>
+        </ul>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="btn-to-guide">📖 Petunjuk Bermain</button>
+        <button class="btn" id="btn-start-game">🚀 Mulai Misi Aljabar</button>
+      </div>
+    </section>
+
+    <!-- LAYAR 2: PETUNJUK -->
+    <section id="screen-guide" class="screen">
+      <h2>📖 Petunjuk & Cara Bermain</h2>
+      <div class="info-box" style="border-color: var(--secondary);">
+        <ul style="font-size: 1.02rem; gap: 10px;">
+          <li><strong>3 Misi Seru (Total 8 Soal):</strong>
+            <br>1) <em>Misi 1: Kenali Unsur Aljabar</em> (Menjodohkan variabel, koefisien, konstanta, suku & konsep dasar)
+            <br>2) <em>Misi 2: Sortir Suku Sejenis & Hitung Cepat</em> (Klasifikasi suku sejenis/tidak sejenis serta penjumlahan & pengurangan aljabar)
+            <br>3) <em>Misi 3: Juragan Sukses</em> (Perkalian, pembagian aljabar sederhana & pemecahan masalah usaha sehari-hari)
+          </li>
+          <li><strong>Mode 2 Pemain di PID:</strong> Layar soal otomatis terbelah dua (<strong>Pemain 1 Kiri</strong> & <strong>Pemain 2 Kanan</strong>). Kedua pemain dapat menyentuh jawaban di panel masing-masing secara bersamaan tanpa saling mengganggu!</li>
+          <li><strong>Sistem Skor (Maksimal 100):</strong> Setiap jawaban benar bernilai <strong>12,5 poin</strong> untuk masing-masing pemain.</li>
+          <li><strong>Mode Latihan Ulang:</strong> Misi yang sudah selesai bisa diulang untuk latihan, tetapi <em>skor tidak bertambah lagi</em>.</li>
+        </ul>
+      </div>
+      <div class="action-row">
+        <button class="btn" id="btn-guide-back">⬅️ Kembali ke Awal</button>
+      </div>
+    </section>
+
+    <!-- LAYAR 3: MENU MISI -->
+    <section id="screen-menu" class="screen">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <h2 id="greeting-user">Halo, Juragan Muda!</h2>
+          <p style="color: var(--text-muted);">Pilih misi di bawah ini. Selesaikan semua 3 misi untuk membuka Piagam Kelulusan.</p>
+        </div>
+      </div>
+
+      <div class="mission-grid" id="mission-list">
+        <!-- Kartu Misi dirender lewat JS -->
+      </div>
+
+      <div class="action-row" style="margin-top: 16px;">
+        <button class="btn btn-secondary" id="btn-menu-home">🏠 Halaman Awal</button>
+        <button class="btn btn-success" id="btn-view-result" disabled>🔒 Selesaikan Semua Misi untuk Piagam</button>
+      </div>
+    </section>
+
+    <!-- LAYAR 4: ARENA BERMAIN (SOAL 1 PEMAIN / 2 PEMAIN PID) -->
+    <section id="screen-play" class="screen">
+      <div class="question-header">
+        <div>
+          <h3 id="play-mission-title">Misi 1</h3>
+          <span id="practice-indicator" class="badge-practice" style="display:none;">🔄 Mode Latihan Ulang (Skor Tetap)</span>
+        </div>
+        <div class="q-meta-right">
+          <span class="timer-badge" id="q-timer-badge">⏱️ 30 dtk</span>
+          <span class="q-counter" id="play-q-counter">Soal 1 / 3</span>
+        </div>
+      </div>
+
+      <div class="race-banner" id="race-banner" style="display: none;">
+      <span>⚡ Adu Cepat &amp; Tepat! Jawaban benar tercepat langsung menghentikan waktu &amp; meraih skor ronde.</span>
+      <span id="race-order-text">Menunggu jawaban benar tercepat...</span>
+    </div>
+
+      <div class="q-prompt" id="play-q-prompt">
+        <!-- Teks soal -->
+      </div>
+
+      <!-- Area Interaksi Dinamis (1 Panel atau 2 Panel Split-Screen PID) -->
+      <div id="arena-grid" class="arena-grid"></div>
+
+      <!-- Kotak Umpan Balik Pembahasan -->
+      <div class="feedback-box" id="feedback-box">
+        <div class="feedback-title" id="feedback-title"></div>
+        <p id="feedback-explanation"></p>
+      </div>
+
+      <div class="action-row" style="justify-content: space-between; margin-top: auto; padding-top: 12px;">
+        <button class="btn btn-secondary" id="btn-quit-mission">⬅️ Daftar Misi</button>
+        <button class="btn" id="btn-next-question" style="display:none;">Soal Berikutnya ➡️</button>
+      </div>
+    </section>
+
+    <!-- LAYAR 5: HASIL AKHIR & PIAGAM -->
+    <section id="screen-result" class="screen">
+      <div style="text-align: center;">
+        <h2>🎉 Selamat! Semua Misi Aljabar Selesai!</h2>
+        <p style="color: var(--text-muted);">Berikut adalah piagam capaian belajar pada materi <em>Bentuk dan Operasi Aljabar</em>.</p>
+      </div>
+
+      <div class="cert-grid" id="cert-grid">
+        <!-- Piagam dirender dinamis untuk 1 atau 2 pemain -->
+      </div>
+
+      <div class="action-row no-print">
+        <button class="btn btn-secondary" id="btn-result-menu">📋 Kembali ke Menu Misi</button>
+        <button class="btn" id="btn-copy-report">📋 Salin Laporan</button>
+        <button class="btn btn-success" id="btn-print-cert">🖨️ Cetak / Simpan PDF</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal Konfirmasi Reset -->
+<div class="modal-overlay" id="reset-modal">
+  <div class="modal-card">
+    <h3>🔄 Ulangi Sesi Permainan?</h3>
+    <p>Semua progres misi dan skor saat ini akan dikembalikan ke 0. Apakah kamu yakin?</p>
+    <div style="display: flex; gap: 12px; justify-content: center;">
+      <button class="btn btn-secondary" id="btn-cancel-reset">Batal</button>
+      <button class="btn btn-danger" id="btn-confirm-reset">Ya, Reset Sesi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notifikasi -->
+<div class="toast" id="toast">Pesan notifikasi</div>
+
+<script>
+/**
+ * DATA PEMBELAJARAN & SOAL MATEMATIKA PAKET B: ALJABAR
+ * Total 8 Soal dalam 3 Misi (12.5 poin per soal -> Skor Maksimal 100)
+ */
+const MISSIONS = [
+  {
+    id: 0,
+    title: "Misi 1: Kenali Unsur Aljabar",
+    desc: "Memahami konsep dasar bentuk aljabar serta mengidentifikasi variabel, koefisien, konstanta, dan suku.",
+    questions: [
+      {
+        type: "mcq",
+        prompt: "Seorang warga belajar membeli <strong>3 kardus buku tulis</strong> dan <strong>4 buku tulis satuan</strong>. Jika banyak buku dalam 1 kardus dimisalkan dengan huruf <span class='math-chip'>x</span>, bagaimana bentuk aljabar total buku tersebut?",
+        formula: "3 kardus buku + 4 buku satuan = ...",
+        options: [
+          "3 + 4x",
+          "3x + 4",
+          "7x",
+          "12x"
+        ],
+        correctIndex: 1,
+        explanation: "Banyak buku dalam 1 kardus belum diketahui nilainya sehingga ditulis sebagai variabel <strong>x</strong>. Maka 3 kardus = <strong>3x</strong>, ditambah 4 satuan = <strong>3x + 4</strong>."
+      },
+      {
+        type: "match",
+        prompt: "Perhatikan bentuk aljabar berikut! Pasangkan istilah unsur aljabar di kolom kiri dengan nilai yang tepat di kolom kanan:",
+        formula: "Bentuk Aljabar: 5x - 2y + 9",
+        leftTitle: "Unsur Aljabar",
+        rightTitle: "Nilai pada Bentuk",
+        pairs: [
+          { left: "Variabel", right: "x dan y" },
+          { left: "Koefisien dari x", right: "5" },
+          { left: "Konstanta", right: "9" }
+        ],
+        explanation: "• <strong>Variabel</strong> adalah huruf pengganti bilangan yang belum diketahui (<strong>x dan y</strong>).<br>• <strong>Koefisien dari x</strong> adalah bilangan di depan variabel x (<strong>5</strong>).<br>• <strong>Konstanta</strong> adalah bilangan tetap tanpa variabel (<strong>9</strong>)."
+      },
+      {
+        type: "mcq",
+        prompt: "Berapa banyak suku dan apa saja suku-suku penyusun pada bentuk aljabar di bawah ini?",
+        formula: "4a² - 7a + 12",
+        options: [
+          "2 suku, yaitu 4a² dan -7a",
+          "3 suku, yaitu 4a², -7a, dan 12",
+          "3 suku, yaitu 4, -7, dan 12",
+          "4 suku, yaitu 4, a², -7a, dan 12"
+        ],
+        correctIndex: 1,
+        explanation: "Suku adalah bagian dari bentuk aljabar yang dipisahkan oleh tanda penjumlahan (+) atau pengurangan (-). Jadi bentuk tersebut memiliki <strong>3 suku</strong>: <strong>4a²</strong>, <strong>-7a</strong>, dan <strong>12</strong>."
+      }
+    ]
+  },
+  {
+    id: 1,
+    title: "Misi 2: Sortir Suku & Hitung Cepat",
+    desc: "Membedakan suku sejenis dan tidak sejenis serta melakukan operasi penjumlahan dan pengurangan bentuk aljabar.",
+    questions: [
+      {
+        type: "classify",
+        prompt: "Tentukan apakah setiap pasangan suku aljabar berikut termasuk <strong>Suku Sejenis</strong> atau <strong>Suku Tidak Sejenis</strong>!",
+        items: [
+          { term: "6x dan -2x", category: "Sejenis" },
+          { term: "4a dan 4b", category: "Tidak Sejenis" },
+          { term: "3y² dan 8y²", category: "Sejenis" }
+        ],
+        explanation: "• <strong>6x dan -2x</strong> → <em>Suku Sejenis</em> (variabel sama-sama x berpangkat 1).<br>• <strong>4a dan 4b</strong> → <em>Tidak Sejenis</em> (variabel berbeda: a dan b).<br>• <strong>3y² dan 8y²</strong> → <em>Suku Sejenis</em> (variabel sama-sama y²)."
+      },
+      {
+        type: "mcq",
+        prompt: "Sederhanakan hasil penjumlahan bentuk aljabar dari stok barang kios berikut:",
+        formula: "(5x + 3y) + (2x - y) = ...",
+        options: [
+          "7x + 2y",
+          "7x + 4y",
+          "3x + 2y",
+          "9xy"
+        ],
+        correctIndex: 0,
+        explanation: "Kelompokkan suku-suku sejenis:<br>(5x + 2x) + (3y - 1y) = <strong>7x + 2y</strong>."
+      },
+      {
+        type: "mcq",
+        prompt: "Tentukan hasil pengurangan bentuk aljabar berikut dengan teliti:",
+        formula: "(8p + 6) - (3p + 2) = ...",
+        options: [
+          "5p + 8",
+          "11p + 4",
+          "5p + 4",
+          "5p - 4"
+        ],
+        correctIndex: 2,
+        explanation: "Buka tanda kurung dengan mengalikan tanda minus:<br>8p + 6 - 3p - 2 = (8p - 3p) + (6 - 2) = <strong>5p + 4</strong>."
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: "Misi 3: Juragan Sukses (Perkalian, Pembagian & Aplikasi)",
+    desc: "Melakukan perkalian & pembagian aljabar sederhana serta menyelesaikan masalah sehari-hari.",
+    questions: [
+      {
+        type: "match",
+        prompt: "Pasangkan operasi perkalian dan pembagian bentuk aljabar sederhana di kiri dengan hasil yang benar di kanan!",
+        leftTitle: "Operasi Aljabar",
+        rightTitle: "Hasil Sederhana",
+        pairs: [
+          { left: "3(2x + 4)", right: "6x + 12" },
+          { left: "12x ÷ 3", right: "4x" },
+          { left: "2x · 5x", right: "10x²" }
+        ],
+        explanation: "• <strong>3(2x + 4)</strong> = (3 × 2x) + (3 × 4) = <strong>6x + 12</strong>.<br>• <strong>12x ÷ 3</strong> = (12 ÷ 3)x = <strong>4x</strong>.<br>• <strong>2x · 5x</strong> = (2 × 5)(x · x) = <strong>10x²</strong>."
+      },
+      {
+        type: "mcq",
+        prompt: "Sebuah taman sayur milik kelompok belajar PKBM berbentuk persegi panjang dengan panjang <span class='math-chip'>(3x + 2)</span> meter dan lebar <span class='math-chip'>(x + 3)</span> meter. Berapa keliling taman tersebut dalam bentuk aljabar?",
+        formula: "Keliling = 2 × (Panjang + Lebar)",
+        options: [
+          "4x + 5 meter",
+          "8x + 10 meter",
+          "6x + 10 meter",
+          "8x + 5 meter"
+        ],
+        correctIndex: 1,
+        explanation: "Keliling = 2 × ((3x + 2) + (x + 3))<br>= 2 × (4x + 5)<br>= <strong>8x + 10 meter</strong>."
+      }
+    ]
+  }
+];
+
+const POINTS_PER_QUESTION = 12.5; // 8 soal * 12.5 = 100
+
+/**
+ * STATE APLIKASI (Mendukung 1 Pemain & 2 Pemain Bersamaan di PID)
+ */
+let state = {
+  numPlayers: 1, // 1 atau 2
+  names: ["", ""],
+  pkbm: "",
+  soundEnabled: true,
+  scores: [0, 0],
+  completedMissions: [false, false, false],
+  currentMissionIdx: 0,
+  currentQuestionIdx: 0,
+  isPracticeMode: false,
+  // Status tiap pemain pada soal aktif
+  playerDone: [false, false],
+  playerCorrect: [false, false],
+  playerFinishTime: [null, null], // Waktu selesai (detik terpakai) tiap pemain
+  firstFinisherIdx: null, // Penanda pemain yang lebih dulu menyelesaikan soal
+  roundWinnerIdx: null, // Pemain yang menjawab benar tercepat dan menghentikan waktu
+  questionTimeLimit: 30, // Batas waktu per soal (detik)
+  remainingTime: 30,
+  timerInterval: null,
+  timedOut: false,
+  // State interaksi khusus per pemain
+  matchLeftSelected: [null, null],
+  matchPairsSolved: [0, 0],
+  classifySelections: [{}, {}]
+};
+
+/**
+ * MANAJEMEN WAKTU PER SOAL (TIMER)
+ */
+function stopQuestionTimer() {
+  if (state.timerInterval) {
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+  }
+}
+
+function updateTimerBadgeUI() {
+  const badge = document.getElementById('q-timer-badge');
+  if (!badge) return;
+  const sec = Math.max(0, state.remainingTime);
+  badge.textContent = `⏱️ ${sec} dtk`;
+  if (sec <= 8 && !state.timedOut && !(state.playerDone[0] && state.playerDone[1])) {
+    badge.classList.add('warning');
+  } else {
+    badge.classList.remove('warning');
+  }
+}
+
+function lockAllPlayerInputsOnTimeout() {
+  const arena = document.getElementById('arena-grid');
+  arena.querySelectorAll('button').forEach(btn => {
+    btn.disabled = true;
+  });
+}
+
+function lockAllPlayerInputsOnRoundEnd() {
+  const arena = document.getElementById('arena-grid');
+  arena.querySelectorAll('button').forEach(btn => {
+    btn.disabled = true;
+  });
+}
+
+function startQuestionTimer(seconds = 30) {
+  stopQuestionTimer();
+  state.questionTimeLimit = seconds;
+  state.remainingTime = seconds;
+  state.timedOut = false;
+  updateTimerBadgeUI();
+
+  state.timerInterval = setInterval(() => {
+    state.remainingTime -= 1;
+    updateTimerBadgeUI();
+
+    if (state.remainingTime <= 0) {
+      stopQuestionTimer();
+      state.timedOut = true;
+      state.playerDone = [true, true];
+      lockAllPlayerInputsOnTimeout();
+
+      for (let pIdx = 0; pIdx < state.numPlayers; pIdx++) {
+        if (state.playerFinishTime[pIdx] === null) {
+          state.playerFinishTime[pIdx] = state.questionTimeLimit;
+        }
+        const pill = document.getElementById(`status-pill-${pIdx}`);
+        if (pill && !state.playerCorrect[pIdx]) {
+          pill.textContent = '⏰ Waktu Habis';
+          pill.style.color = '#991b1b';
+          pill.style.fontWeight = '800';
+        }
+      }
+
+      if (state.numPlayers === 2) {
+        document.getElementById('race-order-text').textContent = '⏰ Waktu soal habis!';
+      }
+
+      const mission = MISSIONS[state.currentMissionIdx];
+      const q = mission.questions[state.currentQuestionIdx];
+      AudioEngine.wrong();
+      showCombinedFeedback(q.explanation, true);
+    }
+  }, 1000);
+}
+
+/**
+ * AUDIO SINTETIS (Web Audio API - Tanpa file eksternal)
+ */
+const AudioEngine = {
+  ctx: null,
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+  },
+  playTone(freq, type, duration, delay = 0) {
+    if (!state.soundEnabled) return;
+    try {
+      this.init();
+      if (!this.ctx) return;
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+      gain.gain.setValueAtTime(0.14, this.ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(this.ctx.currentTime + delay);
+      osc.stop(this.ctx.currentTime + delay + duration);
+    } catch (e) {}
+  },
+  click() { this.playTone(560, 'sine', 0.07); },
+  correct() {
+    this.playTone(523.25, 'triangle', 0.14, 0);
+    this.playTone(659.25, 'triangle', 0.14, 0.09);
+    this.playTone(783.99, 'triangle', 0.22, 0.18);
+  },
+  wrong() {
+    this.playTone(230, 'sawtooth', 0.18, 0);
+    this.playTone(185, 'sawtooth', 0.22, 0.14);
+  },
+  fanfare() {
+    [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+      this.playTone(f, 'triangle', 0.28, i * 0.11);
+    });
+  }
+};
+
+/**
+ * UTILITAS UI & NAVIGASI
+ */
+function getPlayerDisplayName(pIdx) {
+  const raw = state.names[pIdx] ? state.names[pIdx].trim() : "";
+  if (raw) return raw;
+  return state.numPlayers === 1 ? "Juragan Muda" : `Pemain ${pIdx + 1}`;
+}
+
+function showScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  updateHeaderUI();
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+function updateHeaderUI() {
+  const badgeP1 = document.getElementById('header-score-p1');
+  const badgeP2 = document.getElementById('header-score-p2');
+
+  if (state.numPlayers === 1) {
+    badgeP1.textContent = `Skor: ${Math.round(state.scores[0])} / 100`;
+    badgeP2.style.display = 'none';
+  } else {
+    badgeP1.textContent = `${getPlayerDisplayName(0)}: ${Math.round(state.scores[0])}`;
+    badgeP2.textContent = `${getPlayerDisplayName(1)}: ${Math.round(state.scores[1])}`;
+    badgeP2.style.display = 'inline-block';
+  }
+
+  const completedCount = state.completedMissions.filter(Boolean).length;
+  const progressPercent = (completedCount / MISSIONS.length) * 100;
+  document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+}
+
+/**
+ * RENDER MENU MISI
+ */
+function renderMissionMenu() {
+  const greetingEl = document.getElementById('greeting-user');
+  if (state.numPlayers === 1) {
+    greetingEl.textContent = `Halo, ${getPlayerDisplayName(0)}!`;
+  } else {
+    greetingEl.textContent = `Halo, ${getPlayerDisplayName(0)} & ${getPlayerDisplayName(1)}! (Mode 2 Pemain PID)`;
+  }
+
+  const listEl = document.getElementById('mission-list');
+  listEl.innerHTML = '';
+
+  MISSIONS.forEach((m, idx) => {
+    const isDone = state.completedMissions[idx];
+    const card = document.createElement('div');
+    card.className = `mission-card ${isDone ? 'completed' : ''}`;
+    card.innerHTML = `
+      <div>
+        <span class="badge-status ${isDone ? 'badge-done' : 'badge-pending'}">
+          ${isDone ? '✅ Selesai' : '⏳ Belum Selesai'}
+        </span>
+        <h3 style="margin-top: 10px;">${m.title}</h3>
+        <p style="font-size: 0.94rem; color: var(--text-muted); margin-top: 6px;">${m.desc}</p>
+        <p style="font-size: 0.84rem; font-weight: 700; color: var(--primary); margin-top: 8px;">
+          Jumlah Soal: ${m.questions.length} Soal
+        </p>
+      </div>
+      <button class="btn ${isDone ? 'btn-secondary' : ''}" data-mission="${idx}">
+        ${isDone ? '🔄 Latihan Ulang' : '▶️ Mulai Misi'}
+      </button>
+    `;
+    listEl.appendChild(card);
+  });
+
+  listEl.querySelectorAll('button[data-mission]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      AudioEngine.click();
+      const idx = parseInt(btn.getAttribute('data-mission'), 10);
+      startMission(idx);
+    });
+  });
+
+  const allCompleted = state.completedMissions.every(Boolean);
+  const btnResult = document.getElementById('btn-view-result');
+  btnResult.disabled = !allCompleted;
+  btnResult.innerHTML = allCompleted
+    ? '🏆 Lihat Hasil & Piagam (Terbuka!)'
+    : '🔒 Selesaikan Semua Misi untuk Piagam';
+}
+
+/**
+ * LOGIKA PERMAINAN & RENDER SOAL (1 PEMAIN & 2 PEMAIN PID)
+ */
+function startMission(missionIdx) {
+  stopQuestionTimer();
+  state.currentMissionIdx = missionIdx;
+  state.currentQuestionIdx = 0;
+  state.isPracticeMode = state.completedMissions[missionIdx];
+  showScreen('screen-play');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  stopQuestionTimer();
+  const mission = MISSIONS[state.currentMissionIdx];
+  const q = mission.questions[state.currentQuestionIdx];
+
+  // Reset status soal aktif untuk kedua pemain
+  state.playerDone = [false, state.numPlayers === 1];
+  state.playerCorrect = [false, false];
+  state.playerFinishTime = [null, null];
+  state.firstFinisherIdx = null;
+  state.roundWinnerIdx = null;
+  state.timedOut = false;
+  state.matchLeftSelected = [null, null];
+  state.matchPairsSolved = [0, 0];
+  state.classifySelections = [{}, {}];
+
+  // Header Soal & Banner Lomba 2 Pemain
+  document.getElementById('play-mission-title').textContent = mission.title;
+  document.getElementById('play-q-counter').textContent = `Soal ${state.currentQuestionIdx + 1} / ${mission.questions.length}`;
+  document.getElementById('practice-indicator').style.display = state.isPracticeMode ? 'inline-block' : 'none';
+
+  const raceBanner = document.getElementById('race-banner');
+  if (state.numPlayers === 2) {
+    raceBanner.style.display = 'flex';
+    document.getElementById('race-order-text').textContent = 'Menunggu jawaban benar tercepat...';
+  } else {
+    raceBanner.style.display = 'none';
+  }
+
+  // Prompt Soal
+  const promptEl = document.getElementById('play-q-prompt');
+  promptEl.innerHTML = `<div>${q.prompt}</div>` + (q.formula ? `<span class="formula-box">${q.formula}</span>` : '');
+
+  // Reset Feedback & Tombol Lanjut
+  const fbBox = document.getElementById('feedback-box');
+  fbBox.className = 'feedback-box';
+  document.getElementById('btn-next-question').style.display = 'none';
+
+  // Siapkan Arena Grid (1 Kolom atau 2 Kolom Split Screen PID)
+  const arena = document.getElementById('arena-grid');
+  arena.innerHTML = '';
+  arena.className = state.numPlayers === 2 ? 'arena-grid two-players' : 'arena-grid';
+
+  for (let pIdx = 0; pIdx < state.numPlayers; pIdx++) {
+    const panel = document.createElement('div');
+    panel.className = `player-panel ${pIdx === 0 ? 'p1-panel' : 'p2-panel'}`;
+
+    if (state.numPlayers === 2) {
+      const pHeader = document.createElement('div');
+      pHeader.className = 'player-panel-header';
+      pHeader.innerHTML = `
+        <span>${pIdx === 0 ? '🔵' : '🟠'} ${getPlayerDisplayName(pIdx)}</span>
+        <span class="player-status-pill" id="status-pill-${pIdx}">⏳ Sedang menjawab...</span>
+      `;
+      panel.appendChild(pHeader);
+    }
+
+    const bodyContainer = document.createElement('div');
+    panel.appendChild(bodyContainer);
+    arena.appendChild(panel);
+
+    if (q.type === 'mcq') {
+      renderMcqForPlayer(q, bodyContainer, pIdx);
+    } else if (q.type === 'match') {
+      renderMatchForPlayer(q, bodyContainer, pIdx);
+    } else if (q.type === 'classify') {
+      renderClassifyForPlayer(q, bodyContainer, pIdx);
+    }
+  }
+
+  // Mulai waktu hitung mundur per soal (30 detik)
+  startQuestionTimer(30);
+}
+
+/* TIPE 1: PILIHAN GANDA PER PEMAIN */
+function renderMcqForPlayer(q, container, pIdx) {
+  const list = document.createElement('div');
+  list.className = 'options-list';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  q.options.forEach((optText, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-letter">${letters[idx]}</span> <span>${optText}</span>`;
+    btn.addEventListener('click', () => {
+      if (state.playerDone[pIdx] || state.timedOut) return;
+      const isCorrect = (idx === q.correctIndex);
+
+      list.querySelectorAll('.option-btn').forEach((b, bIdx) => {
+        b.disabled = true;
+        if (bIdx === q.correctIndex) b.classList.add('correct');
+        else if (bIdx === idx && !isCorrect) b.classList.add('wrong');
+      });
+
+      completePlayerTurn(pIdx, isCorrect, q.explanation);
+    });
+    list.appendChild(btn);
+  });
+
+  container.appendChild(list);
+}
+
+/* TIPE 2: MENJODOHKAN UNSUR & OPERASI ALJABAR PER PEMAIN */
+function renderMatchForPlayer(q, container, pIdx) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'match-container';
+
+  const leftCol = document.createElement('div');
+  leftCol.className = 'match-col';
+  leftCol.innerHTML = `<div class="match-col-title">${q.leftTitle}</div>`;
+
+  const rightCol = document.createElement('div');
+  rightCol.className = 'match-col';
+  rightCol.innerHTML = `<div class="match-col-title">${q.rightTitle}</div>`;
+
+  // Acak urutan kolom kanan secara independen untuk tiap pemain
+  const rightItems = q.pairs.map((p, i) => ({ text: p.right, pairId: i }));
+  for (let i = rightItems.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [rightItems[i], rightItems[j]] = [rightItems[j], rightItems[i]];
+  }
+
+  q.pairs.forEach((p, idx) => {
+    const btnL = document.createElement('button');
+    btnL.className = 'match-item';
+    btnL.textContent = p.left;
+    btnL.dataset.id = idx;
+    btnL.addEventListener('click', () => {
+      if (btnL.classList.contains('matched') || state.playerDone[pIdx] || state.timedOut) return;
+      AudioEngine.click();
+      leftCol.querySelectorAll('.match-item').forEach(el => el.classList.remove('active'));
+      btnL.classList.add('active');
+      state.matchLeftSelected[pIdx] = idx;
+    });
+    leftCol.appendChild(btnL);
+  });
+
+  rightItems.forEach(item => {
+    const btnR = document.createElement('button');
+    btnR.className = 'match-item';
+    btnR.textContent = item.text;
+    btnR.dataset.id = item.pairId;
+    btnR.addEventListener('click', () => {
+      if (btnR.classList.contains('matched') || state.playerDone[pIdx] || state.timedOut) return;
+      if (state.matchLeftSelected[pIdx] === null) {
+        showToast(`${getPlayerDisplayName(pIdx)}: Pilih kartu kiri dulu!`);
+        return;
+      }
+
+      const leftBtn = leftCol.querySelector(`.match-item[data-id="${state.matchLeftSelected[pIdx]}"]`);
+      if (state.matchLeftSelected[pIdx] === item.pairId) {
+        AudioEngine.click();
+        leftBtn.classList.remove('active');
+        leftBtn.classList.add('matched');
+        btnR.classList.add('matched');
+        state.matchLeftSelected[pIdx] = null;
+        state.matchPairsSolved[pIdx]++;
+
+        if (state.matchPairsSolved[pIdx] === q.pairs.length) {
+          completePlayerTurn(pIdx, true, q.explanation);
+        }
+      } else {
+        AudioEngine.wrong();
+        btnR.style.borderColor = 'var(--danger)';
+        btnR.style.background = '#fee2e2';
+        setTimeout(() => {
+          btnR.style.borderColor = '';
+          btnR.style.background = '';
+        }, 450);
+      }
+    });
+    rightCol.appendChild(btnR);
+  });
+
+  wrapper.appendChild(leftCol);
+  wrapper.appendChild(rightCol);
+  container.appendChild(wrapper);
+}
+
+/* TIPE 3: KLASIFIKASI SUKU SEJENIS / TIDAK SEJENIS PER PEMAIN */
+function renderClassifyForPlayer(q, container, pIdx) {
+  const list = document.createElement('div');
+  list.className = 'classify-list';
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'btn btn-accent';
+  checkBtn.style.marginTop = '12px';
+  checkBtn.style.width = '100%';
+  checkBtn.textContent = '✔️ Periksa Klasifikasi';
+  checkBtn.disabled = true;
+
+  q.items.forEach((item, idx) => {
+    const row = document.createElement('div');
+    row.className = 'classify-row';
+    row.innerHTML = `
+      <span class="classify-term">${item.term}</span>
+      <div class="classify-btns">
+        <button type="button" class="cat-btn" data-val="Sejenis">Sejenis</button>
+        <button type="button" class="cat-btn" data-val="Tidak Sejenis">Tidak Sejenis</button>
+      </div>
+    `;
+
+    const btns = row.querySelectorAll('.cat-btn');
+    btns.forEach(b => {
+      b.addEventListener('click', () => {
+        if (state.playerDone[pIdx] || state.timedOut) return;
+        AudioEngine.click();
+        btns.forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        state.classifySelections[pIdx][idx] = b.dataset.val;
+
+        if (Object.keys(state.classifySelections[pIdx]).length === q.items.length) {
+          checkBtn.disabled = false;
+        }
+      });
+    });
+
+    list.appendChild(row);
+  });
+
+  checkBtn.addEventListener('click', () => {
+    if (state.playerDone[pIdx] || state.timedOut) return;
+    checkBtn.disabled = true;
+    list.querySelectorAll('.cat-btn').forEach(b => b.disabled = true);
+
+    let allRight = true;
+    q.items.forEach((item, idx) => {
+      const userChoice = state.classifySelections[pIdx][idx];
+      const row = list.children[idx];
+      if (userChoice === item.category) {
+        row.style.borderColor = 'var(--success)';
+        row.style.background = '#f0fdf4';
+      } else {
+        row.style.borderColor = 'var(--danger)';
+        row.style.background = '#fef2f2';
+        allRight = false;
+      }
+    });
+
+    completePlayerTurn(pIdx, allRight, q.explanation);
+  });
+
+  container.appendChild(list);
+  container.appendChild(checkBtn);
+}
+
+/**
+ * PENYELESAIAN GILIRAN TIAP PEMAIN & TAMPILKAN PEMBAHASAN BERSAMA
+ */
+function completePlayerTurn(pIdx, isCorrect, explanation) {
+  if (state.roundWinnerIdx !== null || state.timedOut) return;
+
+  const elapsedSec = Math.max(1, state.questionTimeLimit - state.remainingTime);
+  state.playerDone[pIdx] = true;
+  state.playerCorrect[pIdx] = isCorrect;
+  state.playerFinishTime[pIdx] = elapsedSec;
+
+  if (state.firstFinisherIdx === null) {
+    state.firstFinisherIdx = pIdx;
+  }
+
+  // Mode 2 Pemain: Siapa yang BENAR dalam waktu tercepat, waktunya langsung berhenti & ia mendapat skor
+  if (state.numPlayers === 2) {
+    if (isCorrect) {
+      stopQuestionTimer();
+      state.roundWinnerIdx = pIdx;
+      state.playerDone = [true, true];
+      lockAllPlayerInputsOnRoundEnd();
+      AudioEngine.correct();
+
+      if (!state.isPracticeMode) {
+        state.scores[pIdx] = Math.min(100, state.scores[pIdx] + POINTS_PER_QUESTION);
+        updateHeaderUI();
+      }
+
+      const pill = document.getElementById(`status-pill-${pIdx}`);
+      if (pill) {
+        pill.textContent = `🏆 Benar Tercepat (${elapsedSec} dtk) +Skor`;
+        pill.style.color = '#166534';
+        pill.style.fontWeight = '800';
+      }
+
+      const otherIdx = pIdx === 0 ? 1 : 0;
+      const otherPill = document.getElementById(`status-pill-${otherIdx}`);
+      if (otherPill && !state.playerDone[otherIdx]) {
+        otherPill.textContent = '⏹️ Waktu Dihentikan Lawan';
+        otherPill.style.color = '#475569';
+        otherPill.style.fontWeight = '700';
+      }
+
+      const raceText = document.getElementById('race-order-text');
+      if (raceText) {
+        raceText.textContent = `🏆 Poin & stop waktu: ${getPlayerDisplayName(pIdx)} (${elapsedSec} dtk)`;
+      }
+
+      showCombinedFeedback(explanation, false);
+      return;
+    } else {
+      // Jawaban salah: tetap bermain jika waktu masih ada & lawan belum menjawab benar
+      AudioEngine.wrong();
+      const pill = document.getElementById(`status-pill-${pIdx}`);
+      if (pill) {
+        pill.textContent = `❌ Salah (${elapsedSec} dtk) • Masih bisa coba`;
+        pill.style.color = '#991b1b';
+        pill.style.fontWeight = '800';
+      }
+
+      const otherIdx = pIdx === 0 ? 1 : 0;
+      const fbBox = document.getElementById('feedback-box');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbExp = document.getElementById('feedback-explanation');
+      fbBox.className = 'feedback-box show is-info';
+      fbTitle.textContent = `❌ Jawaban ${getPlayerDisplayName(pIdx)} belum tepat! Waktu masih berjalan (${state.remainingTime} dtk).`;
+      fbExp.textContent = `Siapa yang menjawab benar tercepat lebih dulu akan menghentikan waktu dan meraih skor ronde ini!`;
+      return;
+    }
+  }
+
+  // Mode 1 Pemain: Seperti sebelumnya
+  if (isCorrect) {
+    stopQuestionTimer();
+    AudioEngine.correct();
+    if (!state.isPracticeMode) {
+      state.scores[pIdx] = Math.min(100, state.scores[pIdx] + POINTS_PER_QUESTION);
+      updateHeaderUI();
+    }
+  } else {
+    AudioEngine.wrong();
+  }
+
+  const allPlayersFinished = state.playerDone[0] && state.playerDone[1];
+  if (allPlayersFinished) {
+    stopQuestionTimer();
+    showCombinedFeedback(explanation, false);
+  }
+}
+
+function showCombinedFeedback(explanation, isTimeout = false) {
+  const fbBox = document.getElementById('feedback-box');
+  const fbTitle = document.getElementById('feedback-title');
+  const fbExp = document.getElementById('feedback-explanation');
+
+  if (state.numPlayers === 1) {
+    const isCorrect = state.playerCorrect[0];
+    const t1 = state.playerFinishTime[0] || state.questionTimeLimit;
+    if (isTimeout && !isCorrect) {
+      fbBox.className = 'feedback-box show is-wrong';
+      fbTitle.innerHTML = '⏰ Waktu Soal Habis! Mari Pelajari Pembahasannya:';
+    } else {
+      fbBox.className = `feedback-box show ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+      fbTitle.innerHTML = isCorrect
+        ? `🎉 Hebat! Jawaban Kamu Benar (${t1} detik)!`
+        : `❌ Kurang Tepat (${t1} detik). Mari Pelajari Pembahasannya:`;
+    }
+  } else {
+    if (state.roundWinnerIdx !== null) {
+      const wName = getPlayerDisplayName(state.roundWinnerIdx);
+      const wTime = state.playerFinishTime[state.roundWinnerIdx];
+      fbBox.className = 'feedback-box show is-correct';
+      fbTitle.innerHTML = `🏆 ${wName} menjawab BENAR dalam ${wTime} detik — Waktu dihentikan & skor masuk ke ${wName}!`;
+    } else {
+      fbBox.className = 'feedback-box show is-wrong';
+      fbTitle.innerHTML = `⏰ Waktu Habis! Tidak ada yang menjawab benar sebelum waktu berhenti.`;
+    }
+  }
+
+  fbExp.innerHTML = explanation;
+
+  const nextBtn = document.getElementById('btn-next-question');
+  const mission = MISSIONS[state.currentMissionIdx];
+  const isLastQ = state.currentQuestionIdx === mission.questions.length - 1;
+  nextBtn.textContent = isLastQ ? 'Selesaikan Misi ✔️' : 'Soal Berikutnya ➡️';
+  nextBtn.style.display = 'inline-flex';
+}
+
+/**
+ * HALAMAN HASIL & PIAGAM (1 ATAU 2 PEMAIN)
+ */
+function getPredicate(score) {
+  if (score >= 85) return "Predikat: Sangat Kompeten (Ahli Aljabar) 🌟";
+  if (score >= 70) return "Predikat: Kompeten (Juragan Andal) 👍";
+  return "Predikat: Terus Berlatih! 💪";
+}
+
+function openResultScreen() {
+  const certGrid = document.getElementById('cert-grid');
+  certGrid.innerHTML = '';
+  certGrid.className = state.numPlayers === 2 ? 'cert-grid two-players' : 'cert-grid';
+
+  const pkbmDisplay = state.pkbm.trim()
+    ? `Asal Lembaga: ${state.pkbm.trim()}`
+    : "Program Pendidikan Kesetaraan Paket B";
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  for (let pIdx = 0; pIdx < state.numPlayers; pIdx++) {
+    const finalScore = Math.round(state.scores[pIdx]);
+    const cert = document.createElement('div');
+    cert.className = `certificate ${pIdx === 1 ? 'p2-cert' : ''}`;
+    cert.innerHTML = `
+      <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.08em;">
+        PIAGAM CAPAIAN BELAJAR • PAKET B
+      </div>
+      <div class="cert-title">Juragan Muda: Misi Aljabar</div>
+      <p>Diberikan dengan bangga kepada:</p>
+      <div class="cert-name">${getPlayerDisplayName(pIdx)}</div>
+      <p style="font-weight: 600; color: var(--text-muted);">${pkbmDisplay}</p>
+      <p style="margin-top: 10px; font-size: 0.95rem;">
+        Telah menyelesaikan seluruh misi Matematika Paket B:<br>
+        <strong>"Unsur Aljabar, Suku Sejenis & Operasi Bentuk Aljabar"</strong>
+      </p>
+      <div class="cert-score">${finalScore} / 100</div>
+      <div style="font-weight: 800; color: var(--success); font-size: 1.05rem;">${getPredicate(finalScore)}</div>
+      <div style="margin-top: 12px; font-size: 0.82rem; color: var(--text-muted);">Diterbitkan pada: ${dateStr}</div>
+    `;
+    certGrid.appendChild(cert);
+  }
+
+  showScreen('screen-result');
+  AudioEngine.fanfare();
+  triggerConfetti();
+}
+
+/**
+ * EFEK KONFETI SINGKAT
+ */
+function triggerConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ['#0f766e', '#0284c7', '#f59e0b', '#16a34a', '#2563eb'];
+  const pieces = Array.from({ length: 85 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    w: Math.random() * 10 + 6,
+    h: Math.random() * 6 + 4,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    vy: Math.random() * 4 + 2,
+    vx: Math.random() * 2 - 1,
+    rot: Math.random() * 360
+  }));
+
+  let frames = 0;
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += p.vy;
+      p.x += p.vx;
+      p.rot += 4;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frames++;
+    if (frames < 145) {
+      requestAnimationFrame(animate);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  animate();
+}
+
+/**
+ * SALIN LAPORAN KE CLIPBOARD
+ */
+function copyReportToClipboard() {
+  const pkbmDisplay = state.pkbm.trim() ? state.pkbm.trim() : "-";
+  const lines = [
+    "=== LAPORAN BELAJAR JURAGAN MUDA: MISI ALJABAR ===",
+    "Program: Paket B | Mapel: Matematika",
+    "Materi: Aljabar",
+    `Asal PKBM: ${pkbmDisplay}`
+  ];
+
+  if (state.numPlayers === 1) {
+    lines.push(`Nama: ${getPlayerDisplayName(0)}`);
+    lines.push(`Skor Akhir: ${Math.round(state.scores[0])} / 100`);
+  } else {
+    lines.push(`Mode: 2 Pemain Bersamaan (PID)`);
+    lines.push(`1) ${getPlayerDisplayName(0)}: ${Math.round(state.scores[0])} / 100`);
+    lines.push(`2) ${getPlayerDisplayName(1)}: ${Math.round(state.scores[1])} / 100`);
+  }
+  lines.push("Status: Seluruh Misi (3/3) Selesai");
+  lines.push("=================================================");
+
+  const tempArea = document.createElement("textarea");
+  tempArea.value = lines.join("\n");
+  document.body.appendChild(tempArea);
+  tempArea.select();
+  try {
+    document.execCommand("copy");
+    showToast("✅ Laporan berhasil disalin ke papan klip!");
+  } catch (err) {
+    showToast("❌ Gagal menyalin laporan.");
+  }
+  document.body.removeChild(tempArea);
+}
+
+/**
+ * RESET SESI PERMAINAN
+ */
+function resetSession() {
+  state.scores = [0, 0];
+  state.completedMissions = [false, false, false];
+  state.currentMissionIdx = 0;
+  state.currentQuestionIdx = 0;
+  state.isPracticeMode = false;
+  updateHeaderUI();
+  renderMissionMenu();
+  showScreen('screen-intro');
+  showToast("🔄 Sesi permainan telah diatur ulang.");
+}
+
+/**
+ * EVENT LISTENERS UTAMA
+ */
+document.addEventListener('DOMContentLoaded', () => {
+  // Pemilih Mode 1 Pemain vs 2 Pemain PID
+  const btnMode1P = document.getElementById('mode-1p');
+  const btnMode2P = document.getElementById('mode-2p');
+  const groupNameP2 = document.getElementById('group-name-p2');
+  const labelNameP1 = document.getElementById('label-name-p1');
+
+  btnMode1P.addEventListener('click', () => {
+    AudioEngine.click();
+    state.numPlayers = 1;
+    btnMode1P.classList.add('selected');
+    btnMode2P.classList.remove('selected');
+    groupNameP2.style.display = 'none';
+    labelNameP1.textContent = 'Nama Panggilan (Opsional)';
+    updateHeaderUI();
+  });
+
+  btnMode2P.addEventListener('click', () => {
+    AudioEngine.click();
+    state.numPlayers = 2;
+    btnMode2P.classList.add('selected');
+    btnMode1P.classList.remove('selected');
+    groupNameP2.style.display = 'flex';
+    labelNameP1.textContent = 'Nama Pemain 1 - Kiri (Opsional)';
+    updateHeaderUI();
+  });
+
+  // Tombol Suara
+  const btnSound = document.getElementById('btn-sound');
+  btnSound.addEventListener('click', () => {
+    state.soundEnabled = !state.soundEnabled;
+    btnSound.textContent = state.soundEnabled ? '🔊 Suara' : '🔇 Bisu';
+    if (state.soundEnabled) AudioEngine.click();
+  });
+
+  // Navigasi Layar Pembuka
+  document.getElementById('btn-to-guide').addEventListener('click', () => {
+    AudioEngine.click();
+    showScreen('screen-guide');
+  });
+
+  document.getElementById('btn-guide-back').addEventListener('click', () => {
+    AudioEngine.click();
+    showScreen('screen-intro');
+  });
+
+  document.getElementById('btn-start-game').addEventListener('click', () => {
+    AudioEngine.click();
+    state.names[0] = document.getElementById('input-name-p1').value;
+    state.names[1] = document.getElementById('input-name-p2').value;
+    state.pkbm = document.getElementById('input-pkbm').value;
+    updateHeaderUI();
+    renderMissionMenu();
+    showScreen('screen-menu');
+  });
+
+  // Navigasi Menu Misi
+  document.getElementById('btn-menu-home').addEventListener('click', () => {
+    AudioEngine.click();
+    showScreen('screen-intro');
+  });
+
+  document.getElementById('btn-view-result').addEventListener('click', () => {
+    AudioEngine.click();
+    openResultScreen();
+  });
+
+  // Navigasi Arena Bermain
+  document.getElementById('btn-quit-mission').addEventListener('click', () => {
+    AudioEngine.click();
+    stopQuestionTimer();
+    renderMissionMenu();
+    showScreen('screen-menu');
+  });
+
+  document.getElementById('btn-next-question').addEventListener('click', () => {
+    AudioEngine.click();
+    stopQuestionTimer();
+    const mission = MISSIONS[state.currentMissionIdx];
+    if (state.currentQuestionIdx < mission.questions.length - 1) {
+      state.currentQuestionIdx++;
+      renderQuestion();
+    } else {
+      state.completedMissions[state.currentMissionIdx] = true;
+      updateHeaderUI();
+      renderMissionMenu();
+      showScreen('screen-menu');
+
+      if (state.completedMissions.every(Boolean)) {
+        showToast("🎉 Semua misi selesai! Piagam kelulusan sudah terbuka.");
+      } else {
+        showToast(`✅ ${mission.title} selesai!`);
+      }
+    }
+  });
+
+  // Navigasi Halaman Hasil
+  document.getElementById('btn-result-menu').addEventListener('click', () => {
+    AudioEngine.click();
+    renderMissionMenu();
+    showScreen('screen-menu');
+  });
+
+  document.getElementById('btn-copy-report').addEventListener('click', () => {
+    AudioEngine.click();
+    copyReportToClipboard();
+  });
+
+  document.getElementById('btn-print-cert').addEventListener('click', () => {
+    AudioEngine.click();
+    window.print();
+  });
+
+  // Modal Reset
+  const resetModal = document.getElementById('reset-modal');
+  document.getElementById('btn-open-reset').addEventListener('click', () => {
+    AudioEngine.click();
+    resetModal.classList.add('active');
+  });
+
+  document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+    AudioEngine.click();
+    resetModal.classList.remove('active');
+  });
+
+  document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+    AudioEngine.click();
+    stopQuestionTimer();
+    resetModal.classList.remove('active');
+    resetSession();
+  });
+});
+</script>
+</body>
+</html>
